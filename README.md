@@ -1,4 +1,4 @@
-# EvolutionTestingAgenticAI — NeuroStack QA Agentic AI
+# TestNovaAI — NeuroStack QA Agentic AI
 
 This Django application implements a PDF-inspired agentic AI workflow for software testing. It includes a user-facing QA objective console, an AI governance risk assessment form, and admin account management.
 
