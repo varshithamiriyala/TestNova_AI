@@ -1,0 +1,39 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+<section class="section-block">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <h2>Welcome to NeuroStack QA</h2>
+                <p>Access AI-powered software testing capabilities for generative test scenarios, automated script repair, and risk-based quality assurance.</p>
+                <div class="cards-grid mt-4">
+                    <div class="feature-card"><i class="fa-solid fa-list-check"></i><h5>Test Generation</h5><p>Build comprehensive test cases from requirements, code changes, and historical bug patterns.</p></div>
+                    <div class="feature-card"><i class="fa-solid fa-bug"></i><h5>Bug Prediction</h5><p>Use AI to identify defect-prone areas and focus testing where it matters most.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="section-panel">
+                    <h3>AI Testing Workflow</h3>
+                    <p>Analyzer Agents inspect applications, Translator Agents generate automation scripts, and Tester Agents execute self-healing validation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5 gy-4">
+            <div class="col-lg-4">
+                <div class="stat-card"><h3>83%</h3><p>LSTM-KNN prioritization accuracy</p></div>
+            </div>
+            <div class="col-lg-4">
+                <div class="stat-card"><h3>91.5%</h3><p>AST+PDG clone detection accuracy</p></div>
+            </div>
+            <div class="col-lg-4">
+                <div class="stat-card"><h3>40%</h3><p>AI adoption in QA processes</p></div>
+            </div>
+        </div>
+        <div class="mt-5 text-center">
+            <a href="{% url 'AgenticAIConsole' %}" class="btn btn-primary me-3">Run Agentic Workflow</a>
+            <a href="{% url 'AgenticRiskAssessment' %}" class="btn btn-secondary me-3">Complete Risk Assessment</a>
+            <a href="{% url 'SurveyTable' %}" class="btn btn-outline-light">View AI Testing Survey</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

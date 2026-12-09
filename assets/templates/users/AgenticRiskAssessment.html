@@ -1,0 +1,51 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+<section class="section-block">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-6">
+                <div class="section-panel">
+                    <h2>Agentic Risk Assessment</h2>
+                    <p>Assess the governance risk of AI-enabled testing systems using the PDF's agentic AI safety and oversight framework.</p>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3"><label class="form-label">System Name</label>{{ form.system_name }}</div>
+                        <div class="mb-3"><label class="form-label">Domain</label>{{ form.domain }}</div>
+                        <div class="mb-3"><label class="form-label">Use Case</label>{{ form.use_case }}</div>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Autonomy level</label>{{ form.autonomy_level }}</div>
+                            <div class="col-md-6"><label class="form-label">Human oversight</label>{{ form.human_oversight }}</div>
+                            <div class="col-md-6"><label class="form-label">Data sensitivity</label>{{ form.data_sensitivity }}</div>
+                            <div class="col-md-6"><label class="form-label">Transparency</label>{{ form.transparency_level }}</div>
+                            <div class="col-md-6"><label class="form-label">Temporal adaptivity</label>{{ form.temporal_adaptivity }}</div>
+                            <div class="col-md-6"><label class="form-label">Bias exposure</label>{{ form.bias_exposure }}</div>
+                            <div class="col-md-6"><label class="form-label">Safety impact</label>{{ form.safety_impact }}</div>
+                        </div>
+                        <div class="mb-3"><label class="form-label">Policy context</label>{{ form.policy_context }}</div>
+                        {% if messages %}{% for message in messages %}<div class="alert alert-warning">{{ message }}</div>{% endfor %}{% endif %}
+                        <div class="d-grid mt-4"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-shield-check me-2"></i>Calculate Risk</button></div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="section-panel">
+                    <h3>Assessment Summary</h3>
+                    {% if assessment %}
+                        <p><strong>Risk tier:</strong> {{ assessment.risk_tier }}</p>
+                        <p><strong>Risk score:</strong> {{ assessment.risk_score }}%</p>
+                        <p><strong>Violation probability:</strong> {{ assessment.violation_probability }}%</p>
+                        <p><strong>Compliance status:</strong> {{ assessment.compliance_status }}</p>
+                        <p><strong>Triggered rules:</strong> {{ assessment.triggered_rules }}</p>
+                        <h5>Explanation</h5>
+                        <pre class="bg-dark p-3 rounded text-white">{{ assessment.agent_summary }}</pre>
+                        <h5>Model rationale</h5>
+                        <pre class="bg-dark p-3 rounded text-white">{{ assessment.shap_explanation }}</pre>
+                    {% else %}
+                        <p class="text-muted">Complete the assessment form to store a governance record and receive a risk tier summary.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

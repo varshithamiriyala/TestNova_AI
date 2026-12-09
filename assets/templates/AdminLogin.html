@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block contents %}
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <span class="badge-soft">Governance Portal</span>
+                <h1>Administrator Login</h1>
+                <h3>Secure access for AI testing governance, audit oversight, and enterprise QA administration.</h3>
+                <p>Manage users, activation workflows, and the AI adoption lifecycle with centralized control.</p>
+            </div>
+            <div class="col-lg-5 offset-lg-1 hero-panel">
+                <div class="form-card">
+                    <h2 class="mb-4">Admin Access</h2>
+                    <form action="{% url 'AdminLoginCheck' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3"><label class="form-label text-white">Administrator ID</label><input type="text" name="loginid" class="form-control" placeholder="Enter Admin ID" required></div>
+                        <div class="mb-3"><label class="form-label text-white">Password</label><input type="password" name="pswd" class="form-control" placeholder="Enter Password" required></div>
+                        {% if messages %}{% for message in messages %}<div class="alert alert-warning">{{ message }}</div>{% endfor %}{% endif %}
+                        <div class="d-grid gap-3 mt-4"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-shield-halved me-2"></i>Access Console</button></div>
+                    </form>
+                    <div class="mt-4 text-muted small">Approve testing readiness, activate users, and supervise agentic QA adoption.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

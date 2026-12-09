@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block contents %}
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <span class="badge-soft">AI Test Access</span>
+                <h1>Tester Login</h1>
+                <h3>Enter the NeuroStack QA console for intelligent software testing workflows.</h3>
+                <p>Track agentic automation, generate test cases, and validate AI-driven quality checks with secure sign-on.</p>
+            </div>
+            <div class="col-lg-5 offset-lg-1 hero-panel">
+                <div class="form-card">
+                    <h2 class="mb-4">QA Team Access</h2>
+                    <form action="{% url 'UserLoginCheck' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3"><label class="form-label text-white">User ID</label><input type="text" name="loginid" class="form-control" placeholder="Enter User ID" required></div>
+                        <div class="mb-3"><label class="form-label text-white">Password</label><input type="password" name="pswd" class="form-control" placeholder="Enter Password" required></div>
+                        {% if messages %}{% for message in messages %}<div class="alert alert-warning">{{ message }}</div>{% endfor %}{% endif %}
+                        <div class="d-grid gap-3 mt-4"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket me-2"></i>Sign In</button></div>
+                    </form>
+                    <div class="mt-4 text-muted small">AI-driven QA workflows, test automation orchestration, and self-healing diagnostics.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block contents %}
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 hero-content">
+                <span class="badge-soft">Join AI QA</span>
+                <h1>Create your NeuroStack account</h1>
+                <h3>Register to participate in generative and agentic AI-driven software testing.</h3>
+                <p>Sign up to access advanced QA automation, test case generation, and enterprise governance services.</p>
+            </div>
+            <div class="col-lg-7 hero-panel">
+                <div class="form-card">
+                    <h2 class="mb-4">Registration</h2>
+                    <form action="{% url 'UserRegisterActions' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label text-white">Full Name</label>{{ form.name }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">User ID</label>{{ form.loginid }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">Password</label>{{ form.password }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">Mobile</label>{{ form.mobile }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">Email</label>{{ form.email }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">Locality</label>{{ form.locality }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">City</label>{{ form.city }}</div>
+                            <div class="col-md-6"><label class="form-label text-white">State</label>{{ form.state }}</div>
+                            <div class="col-12"><label class="form-label text-white">Address</label>{{ form.address }}</div>
+                        </div>
+                        {{ form.status }}
+                        {% if messages %}{% for message in messages %}<div class="alert alert-warning mt-3">{{ message }}</div>{% endfor %}{% endif %}
+                        <div class="d-grid mt-4"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus me-2"></i>Create Account</button></div>
+                    </form>
+                    <div class="mt-4 text-muted small">Your account will be reviewed and activated for enterprise AI testing governance.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
